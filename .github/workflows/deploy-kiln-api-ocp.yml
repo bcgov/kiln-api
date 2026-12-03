@@ -5,6 +5,10 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  packages: write
+
 env:
   APP_NAME: kiln-api
   CHART_PATH: helm/kiln-api
@@ -53,9 +57,9 @@ jobs:
             echo "release_name=$RELEASE_NAME" >> $GITHUB_OUTPUT
 
       - name: Install oc CLI
-        uses: redhat-actions/oc-installer@v1
+        uses: redhat-actions/openshift-tools-installer@v3
         with:
-            oc_version: '4.6'
+          oc: '4'
 
       - name: Authenticate with OpenShift
         uses: redhat-actions/oc-login@v1
